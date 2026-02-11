@@ -1,0 +1,326 @@
+:root {
+    --primary-color: #4e73df;
+    --secondary-color: #858796;
+    --success-color: #1cc88a;
+    --info-color: #36b9cc;
+    --warning-color: #f6c23e;
+    --danger-color: #e74a3b;
+    --dark-color: #1a202c;
+    --light-color: #f8f9fc;
+    --sidebar-bg: #1e293b;
+    --sidebar-hover: #334155;
+    --card-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    --transition-speed: 0.3s;
+}
+
+.navbar {
+    z-index: 1030;
+}
+
+/* Hide default Bootstrap dropdown arrow */
+.dropdown-toggle::after {
+    display: none !important;
+}
+
+.bg-light-primary {
+    background-color: rgba(78, 115, 223, 0.1) !important;
+}
+
+.bg-light-success {
+    background-color: rgba(28, 200, 138, 0.1) !important;
+}
+
+.bg-light-info {
+    background-color: rgba(54, 185, 204, 0.1) !important;
+}
+
+.bg-light-warning {
+    background-color: rgba(246, 194, 62, 0.1) !important;
+}
+
+.bg-light-danger {
+    background-color: rgba(231, 74, 59, 0.1) !important;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--light-color);
+    color: #5a5c69;
+    overflow-x: hidden;
+}
+
+/* Sidebar Styling */
+#sidebar {
+    min-width: 250px;
+    max-width: 250px;
+    background: var(--sidebar-bg);
+    color: #fff;
+    transition: all var(--transition-speed);
+    min-height: 100vh;
+    position: fixed;
+    z-index: 1000;
+}
+
+#sidebar .sidebar-header {
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.1);
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#sidebar ul.components {
+    padding: 20px 0;
+}
+
+#sidebar ul li a {
+    padding: 12px 25px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+#sidebar ul li a:hover {
+    color: #fff;
+    background: var(--sidebar-hover);
+}
+
+#sidebar ul li.active>a {
+    color: #fff;
+    background: var(--primary-color);
+    border-radius: 0 50px 50px 0;
+    margin-right: 15px;
+}
+
+#sidebar ul li a i {
+    width: 20px;
+    text-align: center;
+}
+
+/* Page Content */
+#content {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    transition: all var(--transition-speed);
+    min-height: 100vh;
+}
+
+/* Top Navbar */
+.navbar {
+    padding: 15px 25px;
+    background: #fff;
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+}
+
+.search-bar {
+    background-color: #f8f9fc;
+    border: 0;
+    width: 300px;
+    padding: 0.5rem 1rem;
+    border-radius: 0.35rem;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.card-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #5a5c69;
+}
+
+.border-left-primary {
+    border-left: 0.25rem solid var(--primary-color) !important;
+}
+
+.border-left-success {
+    border-left: 0.25rem solid var(--success-color) !important;
+}
+
+.border-left-info {
+    border-left: 0.25rem solid var(--info-color) !important;
+}
+
+.border-left-warning {
+    border-left: 0.25rem solid var(--warning-color) !important;
+}
+
+/* Buttons & Forms */
+.btn {
+    border-radius: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+}
+
+.form-control {
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+}
+
+/* Table styling */
+.table thead th {
+    background-color: #f8f9fc;
+    border-bottom: 2px solid #e3e6f0;
+    color: #4e73df;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Responsive Sidebar */
+@media (max-width: 992px) {
+    #sidebar {
+        margin-left: -250px;
+    }
+
+    #sidebar.active {
+        margin-left: 0;
+    }
+
+    #content {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* Notification Dropdown Styling */
+.dropdown-menu {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.1) !important;
+    padding: 0;
+    overflow: hidden;
+}
+
+.notification-dropdown {
+    width: 320px;
+}
+
+.dropdown-header {
+    background-color: var(--primary-color);
+    color: #fff !important;
+    padding: 1rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.notification-list {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-decoration: none;
+    color: #5a5c69;
+    border-bottom: 1px solid #f1f3f9;
+    transition: 0.2s;
+}
+
+.notification-item:hover {
+    background-color: #f8f9fc;
+    color: var(--primary-color);
+}
+
+.notification-icon-wrapper {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.notification-text p {
+    margin-bottom: 0;
+    font-size: 0.85rem;
+}
+
+.notification-text small {
+    font-size: 0.7rem;
+    color: #b7b9cc;
+}
+
+.notification-footer {
+    padding: 0.75rem;
+    text-align: center;
+    background-color: #f8f9fc;
+}
+
+.notification-footer a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.notification-footer a:hover {
+    text-decoration: underline;
+}
+
+.notification-bell i {
+    transition: transform 0.2s;
+}
+
+.notification-bell:hover i {
+    transform: scale(1.1) rotate(15deg);
+    color: var(--primary-color) !important;
+}
+
+.notification-bell .badge {
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% {
+        box-shadow: 0 0 0 0 rgba(231, 74, 59, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(231, 74, 59, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(231, 74, 59, 0);
+    }
+}

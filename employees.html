@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees - Employee Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <div class="wrapper d-flex">
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-users-cog fa-lg text-primary"></i>
+                <span>EMS Admin</span>
+            </div>
+
+            <ul class="list-unstyled components">
+                <li>
+                    <a href="../index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                </li>
+                <li class="active">
+                    <a href="employees.html"><i class="fas fa-user-tie"></i> Employees</a>
+                </li>
+                <li>
+                    <a href="attendance.html"><i class="fas fa-calendar-check"></i> Attendance</a>
+                </li>
+                <li>
+                    <a href="leaves.html"><i class="fas fa-envelope-open-text"></i> Leave Management</a>
+                </li>
+                <li>
+                    <a href="payroll.html"><i class="fas fa-money-check-alt"></i> Payroll</a>
+                </li>
+                <li>
+                    <a href="reports.html"><i class="fas fa-chart-line"></i> Reports</a>
+                </li>
+                <li>
+                    <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                </li>
+                <li class="mt-4">
+                    <a href="#" class="text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content">
+            <!-- Top Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn btn-link">
+                        <i class="fas fa-bars"></i>
+                    </button>
+
+                    <h5 class="ms-3 mb-0 d-none d-md-block">Employee Management System</h5>
+
+                    <div class="ms-auto d-flex align-items-center">
+                        <div class="input-group d-none d-lg-flex me-4">
+                            <input type="text" class="form-control search-bar" placeholder="Search employees...">
+                            <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+                        </div>
+
+                        <div class="dropdown me-3">
+                            <a href="#" class="nav-link position-relative notification-bell dropdown-toggle"
+                                id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-bell fa-lg text-secondary"></i>
+                                <span
+                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                    style="font-size: 0.6rem; padding: 0.25rem 0.4rem;">
+                                    3
+                                </span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end shadow border-0 mt-3 notification-dropdown"
+                                aria-labelledby="notificationDropdown">
+                                <h6 class="dropdown-header">Notifications Central</h6>
+                                <div class="notification-list">
+                                    <a href="#" class="notification-item">
+                                        <div class="notification-icon-wrapper bg-light-primary">
+                                            <i class="fas fa-user-plus text-primary"></i>
+                                        </div>
+                                        <div class="notification-text">
+                                            <p>New employee onboarding: <strong>Sarah Jenkins</strong></p>
+                                            <small>2 minutes ago</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="notification-item">
+                                        <div class="notification-icon-wrapper bg-light-success">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                        </div>
+                                        <div class="notification-text">
+                                            <p>Leave request approved: <strong>Michael Brown</strong></p>
+                                            <small>1 hour ago</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="notification-item">
+                                        <div class="notification-icon-wrapper bg-light-warning">
+                                            <i class="fas fa-exclamation-triangle text-warning"></i>
+                                        </div>
+                                        <div class="notification-text">
+                                            <p>Missing attendance log: <strong>David Green</strong></p>
+                                            <small>Yesterday</small>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="notification-footer">
+                                    <a href="#">View All Notifications</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dropdown">
+                            <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle text-dark"
+                                id="userDropdown" data-bs-toggle="dropdown">
+                                <span class="me-2 d-none d-lg-inline">Admin User</span>
+                                <img src="https://ui-avatars.com/api/?name=Admin+User&background=4e73df&color=fff"
+                                    alt="Profile" class="rounded-circle" width="32" height="32">
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-3">
+                                <li><a class="dropdown-item" href="profile.html"><i
+                                            class="fas fa-user fa-sm fa-fw me-2"></i> Profile</a></li>
+                                <li><a class="dropdown-item" href="settings.html"><i
+                                            class="fas fa-cogs fa-sm fa-fw me-2"></i> Settings</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="login.html"><i
+                                            class="fas fa-sign-out-alt fa-sm fa-fw me-2"></i> Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Employees Body -->
+            <div class="container-fluid p-4">
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h1 class="h3 mb-0 text-gray-800">Employee Directory</h1>
+                    <button type="button" class="btn btn-primary shadow-sm" data-bs-toggle="modal"
+                        data-bs-target="#addEmployeeModal">
+                        <i class="fas fa-plus fa-sm text-white-50"></i> Add New Employee
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="card shadow mb-4">
+                    <div class="card-body">
+                        <form class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label small font-weight-bold">Department</label>
+                                <select class="form-select">
+                                    <option selected>All Departments</option>
+                                    <option>IT Department</option>
+                                    <option>Marketing</option>
+                                    <option>HR</option>
+                                    <option>Finance</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small font-weight-bold">Status</label>
+                                <select class="form-select">
+                                    <option selected>All Status</option>
+                                    <option>Active</option>
+                                    <option>On Leave</option>
+                                    <option>Inactive</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small font-weight-bold">Search</label>
+                                <input type="text" class="form-control" placeholder="Name, ID or Position...">
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary w-100">Filter</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Employees Table -->
+                <div class="card shadow mb-4">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Emp ID</th>
+                                        <th>Department</th>
+                                        <th>Position</th>
+                                        <th>Contact</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=random"
+                                                    class="rounded-circle me-2" width="35">
+                                                <div>
+                                                    <div class="font-weight-bold">Alex Johnson</div>
+                                                    <div class="small text-muted">Joined: 12 Jan 2024</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>#EMP101</td>
+                                        <td>IT Department</td>
+                                        <td>Senior Dev</td>
+                                        <td>alex.j@example.com</td>
+                                        <td><span class="status-badge bg-success text-white">Active</span></td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button class="btn btn-custom btn-sm btn-info text-white" title="View"
+                                                    data-bs-toggle="modal" data-bs-target="#viewEmployeeModal"><i
+                                                        class="fas fa-eye"></i></button>
+                                                <button class="btn btn-custom btn-sm btn-warning text-white"
+                                                    title="Edit" data-bs-toggle="modal"
+                                                    data-bs-target="#editEmployeeModal"><i
+                                                        class="fas fa-edit"></i></button>
+                                                <button class="btn btn-custom btn-sm btn-danger" title="Delete"
+                                                    data-bs-toggle="modal" data-bs-target="#deleteEmployeeModal"><i
+                                                        class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://ui-avatars.com/api/?name=Emma+Wilson&background=random"
+                                                    class="rounded-circle me-2" width="35">
+                                                <div>
+                                                    <div class="font-weight-bold">Emma Wilson</div>
+                                                    <div class="small text-muted">Joined: 05 Feb 2024</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>#EMP102</td>
+                                        <td>Marketing</td>
+                                        <td>Lead Designer</td>
+                                        <td>emma.w@example.com</td>
+                                        <td><span class="status-badge bg-success text-white">Active</span></td>
+                                        <td>
+                                            <div class="btn-group">
+                                                <button class="btn btn-custom btn-sm btn-info text-white" title="View"
+                                                    data-bs-toggle="modal" data-bs-target="#viewEmployeeModal"><i
+                                                        class="fas fa-eye"></i></button>
+                                                <button class="btn btn-custom btn-sm btn-warning text-white"
+                                                    title="Edit" data-bs-toggle="modal"
+                                                    data-bs-target="#editEmployeeModal"><i
+                                                        class="fas fa-edit"></i></button>
+                                                <button class="btn btn-custom btn-sm btn-danger" title="Delete"
+                                                    data-bs-toggle="modal" data-bs-target="#deleteEmployeeModal"><i
+                                                        class="fas fa-trash"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Pagination -->
+                        <nav aria-label="Page navigation example">
+                            <ul class="pagination justify-content-end mb-0">
+                                <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /.container-fluid -->
+        </div>
+        <!-- /#content -->
+    </div>
+
+    <!-- View Employee Modal -->
+    <div class="modal fade" id="viewEmployeeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title">Employee Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <img src="https://ui-avatars.com/api/?name=Alex+Johnson&size=100&background=random"
+                        class="rounded-circle mb-3 shadow" width="100">
+                    <h4 class="mb-1">Alex Johnson</h4>
+                    <p class="text-muted">Senior Developer</p>
+                    <hr>
+                    <div class="row text-start mt-3">
+                        <div class="col-6 mb-2">
+                            <small class="text-muted d-block">Employee ID</small>
+                            <span class="font-weight-bold">#EMP101</span>
+                        </div>
+                        <div class="col-6 mb-2">
+                            <small class="text-muted d-block">Department</small>
+                            <span class="font-weight-bold">IT Department</span>
+                        </div>
+                        <div class="col-6 mb-2">
+                            <small class="text-muted d-block">Email</small>
+                            <span class="font-weight-bold">alex.j@example.com</span>
+                        </div>
+                        <div class="col-6 mb-2">
+                            <small class="text-muted d-block">Phone</small>
+                            <span class="font-weight-bold">+1 234 567 890</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Edit Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Employee Modal -->
+    <div class="modal fade" id="editEmployeeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-warning text-white">
+                    <h5 class="modal-title">Edit Employee Information</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Full Name</label>
+                                <input type="text" class="form-control" value="Alex Johnson">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Position</label>
+                                <input type="text" class="form-control" value="Senior Developer">
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Department</label>
+                                <select class="form-select">
+                                    <option selected>IT Department</option>
+                                    <option>Marketing</option>
+                                    <option>HR</option>
+                                    <option>Finance</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Salary (Base)</label>
+                                <input type="number" class="form-control" value="5000">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-warning text-white">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Employee Modal -->
+    <div class="modal fade" id="deleteEmployeeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content border-0 shadow text-center p-3">
+                <div class="modal-body">
+                    <i class="fas fa-exclamation-triangle text-danger fa-3x mb-3"></i>
+                    <h5 class="mb-3">Are you sure?</h5>
+                    <p class="text-muted small">You want to delete this employee record? This action cannot be undone.
+                    </p>
+                </div>
+                <div class="d-flex justify-content-center gap-2 mb-2">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-sm btn-danger">Yes, Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="addEmployeeModalLabel">Add New Employee</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Full Name</label>
+                                <input type="text" class="form-control" placeholder="Enter full name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Employee ID</label>
+                                <input type="text" class="form-control" placeholder="e.g. #EMP123" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Department</label>
+                                <select class="form-select" required>
+                                    <option value="">Select Department</option>
+                                    <option>IT Department</option>
+                                    <option>Marketing</option>
+                                    <option>HR</option>
+                                    <option>Finance</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Position</label>
+                                <input type="text" class="form-control" placeholder="e.g. Software Engineer" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Email</label>
+                                <input type="email" class="form-control" placeholder="email@example.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Phone Number</label>
+                                <input type="tel" class="form-control" placeholder="+1 234 567 890">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label font-weight-bold">Address</label>
+                            <textarea class="form-control" rows="2" placeholder="Enter residential address"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Joining Date</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label font-weight-bold">Salary (Base)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" placeholder="0.00">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Save Employee</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>
